@@ -9,7 +9,8 @@ icon: >-
 color: '#885933'
 author: Taufik Nurrohman
 type: Markdown
-links: [https://github.com/taufik-nurrohman/y-a-m-l]
+links:
+  - https://github.com/taufik-nurrohman/y-a-m-l
 version: 4.0.0
 ...
 

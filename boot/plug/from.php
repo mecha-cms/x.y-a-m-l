@@ -131,6 +131,9 @@ namespace x\y_a_m_l\from {
         if (0 === ($n = \strpos($v, '#'))) {
             return "";
         }
+        if ("" !== ($q = q($v))[0]) {
+            return $q[0] . ('#' !== ($q[1][0] ?? 0) ? c($q[1]) : $q[1]);
+        }
         if (\strspn($v, " \t", $n - 1)) {
             return \substr($v, 0, $n - 1) . \strstr(\substr($v, $n), "\n");
         }
@@ -644,14 +647,16 @@ namespace x\y_a_m_l\from {
                     $r[++$i] = $v . "\n";
                     continue;
                 }
-                $w = \trim(c($w));
+                $w = \trim($w);
                 if ('[' === ($w[0] ?? 0) || (($n = \strpos($w, '[')) > 0 && 1 === \strspn($w, " \t", $n - 1, 1) && false !== \strpos(\substr($w, 0, $n), ':')) && !b($w)) {
+                    $w = c($w);
                     if (b(\substr($r[$i] .= $v . "\n", \strlen($w) - 1))) {
                         $i += 1;
                     }
                     continue;
                 }
                 if ('{' === ($w[0] ?? 0) || (($n = \strpos($w, '{')) > 0 && 1 === \strspn($w, " \t", $n - 1, 1) && false !== \strpos(\substr($w, 0, $n), ':')) && !b($w)) {
+                    $w = c($w);
                     if (b(\substr($r[$i] .= $v . "\n", \strlen($w) - 1))) {
                         $i += 1;
                     }
@@ -673,7 +678,7 @@ namespace x\y_a_m_l\from {
                     if ('?' === ($v[0] ?? 0) && \strspn($v, " \0\t", 1)) {
                         $v = "?\0" . \substr($v, 2);
                     }
-                    if ("" === ($v = c($v))) {
+                    if ("" === c($v)) {
                         $r[$i] .= "\n";
                         continue;
                     }
@@ -701,7 +706,7 @@ namespace x\y_a_m_l\from {
                     if ('?' === ($v[0] ?? 0) && \strspn($v, " \0\t", 1)) {
                         $v = "?\0" . \substr($v, 2);
                     }
-                    if ("" === ($v = c($v))) {
+                    if ("" === c($v)) {
                         $r[$i] .= "\n";
                         continue;
                     }
@@ -737,7 +742,7 @@ namespace x\y_a_m_l\from {
                 $r[++$i] = $v . "\0\n";
                 continue;
             }
-            if (\strspn($v, '-?') && \strspn($v, " \0\t", 1)) {
+            if (1 === \strspn($v, '-?') && \strspn($v, " \0\t", 1)) {
                 $r[++$i] = $v[0] . "\0" . \substr($v, 2) . "\n";
                 continue;
             }
@@ -751,7 +756,7 @@ namespace x\y_a_m_l\from {
                 $r[++$i] = $v . "\n";
                 continue;
             }
-            $r[++$i] = c($v) . "\n";
+            $r[++$i] = $v . "\n";
         }
         $to = [];
         foreach ($r as $v) {
@@ -903,7 +908,7 @@ namespace x\y_a_m_l\from {
             if (false !== (\strpos($v, ":\n") ?: \strpos($v, ":\t") ?: \strpos($v, ': '))) {
                 continue; // Broken :(
             }
-            return e(d($v), $array, $lot);
+            return e(d(c($v)), $array, $lot);
         }
         return $to ? ($array ? $to : (object) $to) : null;
     }
