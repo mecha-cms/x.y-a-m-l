@@ -48,8 +48,8 @@ namespace x\y_a_m_l {
         }
         return $r[0];
     }
-    \To::_('YAML', __NAMESPACE__ . "\\to");
-    \To::_('yaml', __NAMESPACE__ . "\\to"); // Alias
+    \To::_('YAML', to(...));
+    \To::_('yaml', to(...)); // Alias
 }
 
 namespace x\y_a_m_l\to {

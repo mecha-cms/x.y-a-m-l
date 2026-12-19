@@ -88,8 +88,8 @@ namespace x\y_a_m_l {
         }
         return $r[0];
     }
-    \From::_('YAML', __NAMESPACE__ . "\\from");
-    \From::_('yaml', __NAMESPACE__ . "\\from"); // Alias
+    \From::_('YAML', from(...));
+    \From::_('yaml', from(...)); // Alias
 }
 
 namespace x\y_a_m_l\from {
